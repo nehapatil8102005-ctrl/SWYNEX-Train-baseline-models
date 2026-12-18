@@ -1,0 +1,5 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"160 rows split, no shared customers, baseline predicts majority class","train=120, test=40, shared customers=0, baseline predicts only class 0=True",PASS,output/model_metrics.csv
+T02,Missing or empty input,ValueError: empty input,ValueError: empty input,PASS,notebook output
+T03,Constraint violation (unknown contract 'Weekly'),ValueError: unknown contract,ValueError: unknown contract: ['Weekly'],PASS,notebook output
+T04,No leakage: preprocessing fitted on train only,"scaler mean equals train mean, not full-data mean","scaler mean (tenure)=30.808, train mean=30.808, full-data mean=30.431",PASS,notebook output
